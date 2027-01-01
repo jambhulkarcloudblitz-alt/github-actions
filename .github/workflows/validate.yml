@@ -1,0 +1,12 @@
+name: valiadate workflo
+on: push
+jobs:
+  valiadate-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo
+        uses: actions/checkout@v4
+      - name: valiadate index
+        run: test -f index.html
+      - name: valiadate script
+        run: test -f script.js
