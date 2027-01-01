@@ -1,0 +1,13 @@
+name: second workflo
+on: push
+jobs:
+  forst-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello job 
+        run: echo "hello world"
+  bye-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: bye steps
+        run: echo "bye job this"
