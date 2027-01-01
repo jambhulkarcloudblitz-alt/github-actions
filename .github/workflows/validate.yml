@@ -1,14 +1,42 @@
-name: valiadate workflo
+# name: valiadate workflo
+# on: push
+# jobs:
+#   valiadate-file:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: get-repo
+#         uses: actions/checkout@v4
+#       - name: valiadate index
+#         run: test -f index.html
+#       - name: valiadate script
+#         run: test -f script.js
+#       - name: valiadate js code
+#         run: node --check script.js
+
+name: multi-jobs
 on: push
 jobs:
-  valiadate-file:
+  valiadate-html:
     runs-on: ubuntu-latest
     steps:
       - name: get-repo
         uses: actions/checkout@v4
-      - name: valiadate index
+      - name: valiadate html file 
         run: test -f index.html
-      - name: valiadate script
+  valiadate-js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo
+        uses: actions/checkout@v4
+      - name: valiadate file 
         run: test -f script.js
-      - name: valiadate js code
+  valiadate-code:
+    needs: [valiadate-html, valiadate-js]
+    runs-on: ubuntu-latest
+    steps:
+      - name: get-repo
+        uses: actions/checkout@v4
+      - name: valiadate-code
         run: node --check script.js
+      - name: valiadate-code html 
+        run: npx htmlhint index.html
